@@ -19,16 +19,11 @@ Replace "PDF by email" with a dashboard. Contractors browse reports for their as
 | F4 | Report page shows photos, plans, sketches, engineer files and text only when present |
 | F5 | PDF is shown on request, only if one exists |
 | F6 | Non-compliances section always shows; empty lists and missing fields get defaults |
-| F8 | Any PDF (report or attachment) can be previewed in the browser with pdf.js: page navigation and zoom |
-| F9 | The report PDF and every attachment have a download link |
 | F7 | A contractor sees only their assigned projects |
 
 Defaults: description "No description provided", severity "Unrated", status "Open", due date "Not set". An empty list reads "No non-compliances recorded". Placeholders are never counted in the total. The total includes all statuses.
 
-Cloud file URLs must allow the app's origin (CORS) for preview, and send `Content-Disposition: attachment` for cross-origin downloads.
-
 ## 4. Non-functional requirements
-Blue and orange cloud console style: top bar, side navigation, tables and status chips.
 Responsive, keyboard accessible, clear loading and error states, data source swappable by configuration.
 
 ## 5. Architecture
@@ -48,18 +43,10 @@ The contractor identity comes from the auth token, never from a query parameter.
 - Collect sample PDFs and define how reports enter the system (engineer upload or email import)
 - Confirm how PDF contents map to the report fields
 
-## 8. Decisions
-- NCs are view only: contractors cannot close or comment on them
-- No notifications
-- One contractor account is one unique user; accounts are not shared
+## 8. Open questions
+Can contractors respond to or close NCs? Should they be notified of new reports? Can several people share one contractor account?
 
 ## 9. Phases
 1. Front end with dummy data (this delivery)
 2. .NET API, database, authentication
 3. File storage, report ingestion, notifications
-
-## 10. Visit details
-Project: number (project ID), client name, location. Report: observer, engineer, principal, duration, weather. All optional; empty fields are hidden.
-
-## 11. Demo hosting
-GitHub Pages serves the static demo with dummy data. It has no sign-in, so real contractor data must not be published there.
